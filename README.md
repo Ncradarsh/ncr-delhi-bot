@@ -1,2 +1,33 @@
-# ncr-delhi-bot
-Automated Delhi (Old Delhi to New Delhi local news fetcher and publisher for Times of NCR.
+# NCR Delhi News Bot
+
+Automated local news fetcher, AI rewriter, and WordPress draft publisher for **Times of NCR** covering New Delhi,Old Delhi, and nearby Delhi NCR regions.
+
+## Features
+
+- Fetches local news from RSS feeds and official sources (New Delhi, Old Delhi,Delhi NCR).
+- Filters relevant news using location keywords.
+- Rewrites articles in simple Hindi/English mix using Gemini AI (without copying original content).
+- Automatically adds source attribution and original link.
+- Generates Meta Description & Keywords for SEO.
+- Creates WordPress drafts with custom NewsArticle schema ready.
+- Runs automatically 3 times a day via GitHub Actions (6:00 AM, 12:00 PM, 5:30 PM IST).
+
+## Tech Stack
+
+- Python 3.11
+- feedparser, BeautifulSoup, trafilatura
+- OpenAI SDK (Gemini API compatible)
+- WordPress REST API
+- GitHub Actions (Cron Schedule)
+
+## Repository Structure
+
+```text
+ncr-delhi-bot/
+├── .github/
+│   └── workflows/
+│       └── Delhi-news.yml
+├── feeds.txt
+├── requirements.txt
+├── rewrite_feed.py
+└── README.md
