@@ -264,6 +264,7 @@ def main():
         if link in seen: continue
         
         src, page_html = fetch_page(link, body)
+        
         if len(src) < MIN_SOURCE_CHARS:
             print("Skip (thin source):", link)
             seen.add(link)
@@ -271,8 +272,6 @@ def main():
             continue
             
         data = extract_json(src)
-        
-        # FIX: summary ki jagah lead_paragraph ya summary check karein
         if not isinstance(data, dict) or not (data.get("lead_paragraph") or data.get("summary")):
             print("Skipped invalid/irrelevant news:", title)
             seen.add(link)
@@ -283,12 +282,11 @@ def main():
         meta_desc = data.get("meta_description", "")
         meta_kw = ", ".join(data.get("meta_keywords", [])) if isinstance(data.get("meta_keywords"), list) else data.get("meta_keywords", "")
         
-        # Image generate
-        location = data.get("location", "Delhi")
-img_bytes = generate_news_image(headline, location)
-result_link = post_draft(headline, content, meta_desc, meta_kw, link, image_bytes=img_bytes)
-        
         try:
+            # Image generate
+            location = data.get("location", "Delhi")
+            img_bytes = generate_news_image(headline, location)
+            
             result_link = post_draft(headline, content, meta_desc, meta_kw, link, image_bytes=img_bytes)
             print("Draft created:", result_link)
             seen.add(link)
