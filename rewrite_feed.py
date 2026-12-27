@@ -39,7 +39,7 @@ Return ONLY a JSON object with these keys:
  "headline": "Short, factual headline in English/Hinglish (e.g., 'Enquiry Ordered into Delhi Encounter, Says Minister Dilip')",
  "meta_description": "150-160 character summary in Hinglish/Hindi for Google search snippet",
  "meta_keywords": ["Delhi news", "Old Delhi news", "New Delhi news", "keyword4", "keyword5"],
- "lead_paragraph": "1-2 sentence lead: what happened, who, where, when (in simple Hindi)",
+ "lead_paragraph": "1-2 sentence lead: what happened, who, where, when (in simple Hindi). Start with the day/date if available in source (e.g., 'रविवार, 27 दिसंबर को...')",",
  "body_paragraphs": [
    "Paragraph 2: Full details from the source — what happened, where exactly (areas, roads, stations), when (time/date), and who was involved",
    "Paragraph 3: Official data/quotes — statements from officials, departments (IMD, police, CPCB), specific numbers and readings",
