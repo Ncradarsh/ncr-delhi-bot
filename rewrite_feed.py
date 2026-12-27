@@ -78,14 +78,13 @@ def save_seen(seen):
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(sorted(seen), f, ensure_ascii=False, indent=0)
 
-def is_local_news(title):
-    t = title.lower()
-    # Sirf Delhi aur Delhi NCR ke specific keywords (Hindi + English)
+def is_local_news(title, body=""):
+    text = (title + " " + body).lower()
     keywords = [
-        "Delhi", "New Delhi", "Old Delhi", "Delhi NCR",
-        "गुरुग्राम", "गुड़गांव", "फरीदाबाद", "मानेसर", "सोहना"
+        "delhi", "new delhi", "old delhi", "दिल्ली", "नई दिल्ली",
+        "rohini", "dwarka", "saket", "karol bagh", "chandni chowk"
     ]
-    return any(k in t for k in keywords)
+    return any(k in text for k in keywords)
 
 def fetch_page(url, fallback_html=""):
     page_html, src = "", ""
