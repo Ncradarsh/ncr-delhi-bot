@@ -57,9 +57,11 @@ STRICT RULES:
 3. Headline in English/Hinglish: Keep it short and searchable.
 4. Body in Hindi: Use simple Hindi (Devanagari) for all paragraphs.
 5. Attribution: Mention the source name naturally or in a separate source box.
-6. If the source text is short, expand using only the facts present in the source (do not add new facts).
-7. Write at least 3 paragraphs of 2-3 sentences each.
-8. If the source is not about Delhi/New Delhi/Old Delhi/Delhi NCR, return empty summary.
+6. If the source is not about Delhi/New Delhi/Old Delhi/Delhi NCR, return empty summary.
+7. Write a DETAILED article: If the source text is long, include ALL key facts, numbers, and quotes from it — do not summarize too much.
+8. Minimum 5-6 paragraphs (unless the source text is genuinely very short).
+9. Do NOT cut out specific place names (e.g., Safdarjung, Palam, Lodhi Road) or numbers (e.g., temperature, AQI values).
+10. If the source text is short, expand using only the facts present in the source (do not add new facts).
 
 Source Text:
 """
@@ -94,9 +96,11 @@ def fetch_page(url, fallback_html=""):
         r = requests.get(url, timeout=30, headers={"User-Agent": UA})
         r.raise_for_status()
         page_html = r.text
-        src = trafilatura.extract(page_html, include_tables=True) or ""
+        # trafilatura with favor_precision=False (zyada content nikaale)
+        src = trafilatura.extract(page_html, include_tables=True, favor_recall=True) or ""
     except Exception as ex: print("Fetch error:", url, ex)
-    if len(src) < MIN_SOURCE_CHARS and fallback_html:
+    
+    if len(src) < 500 and fallback_html:
         fallback_text = trafilatura.extract(fallback_html, include_tables=True) or re.sub(r"<[^>]+>", " ", fallback_html)
         if len(fallback_text) > len(src):
             src = fallback_text
@@ -272,14 +276,15 @@ def main():
             seen.add(link)
             continue
 
-        headline = data.get("headline", title)
+        headline = data.get("headline") or title
         content = render_news(data, link)
         meta_desc = data.get("meta_description", "")
         meta_kw = ", ".join(data.get("meta_keywords", [])) if isinstance(data.get("meta_keywords"), list) else data.get("meta_keywords", "")
         
         # Image generate
         location = data.get("location", "Delhi")
-        img_bytes = generate_news_image(headline, location)
+img_bytes = generate_news_image(headline, location)
+result_link = post_draft(headline, content, meta_desc, meta_kw, link, image_bytes=img_bytes)
         
         try:
             result_link = post_draft(headline, content, meta_desc, meta_kw, link, image_bytes=img_bytes)
