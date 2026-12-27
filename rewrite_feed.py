@@ -41,10 +41,12 @@ Return ONLY a JSON object with these keys:
  "meta_keywords": ["Delhi news", "Old Delhi news", "New Delhi news", "keyword4", "keyword5"],
  "lead_paragraph": "1-2 sentence lead: what happened, who, where, when (in simple Hindi)",
  "body_paragraphs": [
-   "Paragraph 2: Expand on what the source says about the incident (in Hindi)",
-   "Paragraph 3: Background or reaction if mentioned in source (in Hindi)",
-   "Paragraph 4: What happens next (investigation, next hearing, official action) if mentioned in source (in Hindi)"
- ],
+   "Paragraph 2: Full details from the source — what happened, where exactly (areas, roads, stations), when (time/date), and who was involved",
+   "Paragraph 3: Official data/quotes — statements from officials, departments (IMD, police, CPCB), specific numbers and readings",
+   "Paragraph 4: Impact on public — traffic, weather, health, or daily life effects mentioned in the source",
+   "Paragraph 5: Background or context — past incidents, seasonal patterns, or comparison data if in source",
+   "Paragraph 6: What happens next — warnings, advisories, official action, or next steps if mentioned"
+],
  "source_name": "Original source name (e.g., Hindustan, Amar Ujala)",
  "location": "Old Delhi | Delhi | New Delhi | Delhi NCR"
 }
