@@ -31,24 +31,24 @@ gemini_client = openai.OpenAI(
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
 
-PROMPT = """You are a news editor writing a local news article for Times of NCR (Delhi/New Delhi/Old Delhi/Delhi NCR).
-Read the source text and write a factual news report in **Hindi (Devanagari)**, following the structure of a standard newspaper article. However, keep the headline and meta keywords in English/Hinglish for better search visibility.
+PROMPT = """You are a news editor writing a local news article for Times of NCR (Delhi).
+Read the source text and write a DETAILED factual news report in simple Hindi, following the structure of a standard newspaper article.
 
 Return ONLY a JSON object with these keys:
 {
- "headline": "Short, factual headline in English/Hinglish (e.g., 'Enquiry Ordered into Delhi Encounter, Says Minister Dilip')",
- "meta_description": "150-160 character summary in Hinglish/Hindi for Google search snippet",
- "meta_keywords": ["Delhi news", "Old Delhi news", "New Delhi news", "keyword4", "keyword5"],
- "lead_paragraph": "1-2 sentence lead: what happened, who, where, when (in simple Hindi). Start with the day/date if available in source (e.g., 'रविवार, 27 दिसंबर को...')",",
+ "headline": "Short, factual headline in English/Hinglish (e.g., 'RTI Activist Shot Dead in Delhi's Dwarka While Returning from Gym')",
+ "meta_description": "150-160 character summary for Google search snippet",
+ "meta_keywords": ["Delhi news", "Dwarka news", "Delhi crime", "keyword4"],
+ "lead_paragraph": "1-2 sentence lead: what happened, who (name/age/identity), where (exact area/sector/pocket), when (day/date/time) — in simple Hindi",
  "body_paragraphs": [
-   "Paragraph 2: Full details from the source — what happened, where exactly (areas, roads, stations), when (time/date), and who was involved",
-   "Paragraph 3: Official data/quotes — statements from officials, departments (IMD, police, CPCB), specific numbers and readings",
-   "Paragraph 4: Impact on public — traffic, weather, health, or daily life effects mentioned in the source",
-   "Paragraph 5: Background or context — past incidents, seasonal patterns, or comparison data if in source",
-   "Paragraph 6: What happens next — warnings, advisories, official action, or next steps if mentioned"
-],
- "source_name": "Original source name (e.g., Hindustan, Amar Ujala)",
- "location": "Old Delhi | Delhi | New Delhi | Delhi NCR"
+   "Paragraph 2: Full incident details from source — exact location (area, sector, pocket, landmark), time, and sequence of events (how it happened)",
+   "Paragraph 3: Victim details and official statements — victim's name, age, occupation, family details, police/PCR call time, what police found at the spot (e.g., cartridges, bullets)",
+   "Paragraph 4: Police investigation — FIR details, suspects, CCTV, questioning, motive (e.g., property dispute, RTI activism), and exact police quotes",
+   "Paragraph 5: Background/context from source — past incidents, disputes, local area details (e.g., Bharat Vihar, Dwarka), or family statement",
+   "Paragraph 6: Next steps — what police are doing next (CCTV scan, suspect identification, further investigation)"
+ ],
+ "source_name": "Original source name (e.g., NDTV, Indian Express, PTI)",
+ "location": "Delhi | New Delhi | Dwarka | NCR"
 }
 
 STRICT RULES:
@@ -58,9 +58,9 @@ STRICT RULES:
 4. Body in Hindi: Use simple Hindi (Devanagari) for all paragraphs.
 5. Attribution: Mention the source name naturally or in a separate source box.
 6. If the source is not about Delhi/New Delhi/Old Delhi/Delhi NCR, return empty summary.
-7. Write a DETAILED article: If the source text is long, include ALL key facts, numbers, and quotes from it — do not summarize too much.
-8. Minimum 5-6 paragraphs (unless the source text is genuinely very short).
-9. Do NOT cut out specific place names (e.g., Safdarjung, Palam, Lodhi Road) or numbers (e.g., temperature, AQI values).
+7. Write a DETAILED article: Include ALL key facts, numbers, names, places, and quotes from the source — do NOT summarize too much.
+8. Minimum 5-6 paragraphs of 2-3 sentences each.
+9. DO NOT cut out specific place names (e.g., Dwarka, Sector 7, Bharat Vihar), victim names, ages, times, or numbers (e.g., 10:13 AM, 3 cartridges).
 10. If the source text is short, expand using only the facts present in the source (do not add new facts).
 11. In the lead paragraph, always include the day/date of the incident if mentioned in the source (e.g., "रविवार को", "27 दिसंबर को").
 12. If the date is not in the source, use the current date from the RSS feed or publish date context.
