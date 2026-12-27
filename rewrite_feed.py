@@ -62,6 +62,8 @@ STRICT RULES:
 8. Minimum 5-6 paragraphs (unless the source text is genuinely very short).
 9. Do NOT cut out specific place names (e.g., Safdarjung, Palam, Lodhi Road) or numbers (e.g., temperature, AQI values).
 10. If the source text is short, expand using only the facts present in the source (do not add new facts).
+11. In the lead paragraph, always include the day/date of the incident if mentioned in the source (e.g., "रविवार को", "27 दिसंबर को").
+12. If the date is not in the source, use the current date from the RSS feed or publish date context.
 
 Source Text:
 """
